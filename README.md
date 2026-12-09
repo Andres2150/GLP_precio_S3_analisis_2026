@@ -98,35 +98,23 @@ El proyecto sigue un flujo de procesamiento de datos orientado al análisis en l
 
 *Nota: esta arquitectura representa el flujo de trabajo del proyecto. No implica que exista una automatización programada de extremo a extremo.*
 
-## 6. Análisis y visualizaciones
-
 ### 6.1. Precio promedio del GLP por departamento
-
-Se comparan los precios promedio, mínimos y máximos registrados en los departamentos del Perú y el Callao.
 
 ![Precio promedio del GLP por departamento](assets/precio_promedio_departamentos.png)
 
-**Hallazgo destacado:** Loreto registra el mayor precio promedio, con S/ 72.34, mientras que Huánuco presenta el menor promedio, con S/ 46.00.
-
 ### 6.2. Comparación de precios en distritos de Lima
-
-Se identifican los diez distritos con mayores y menores precios promedio del GLP de 10 kg en Lima.
 
 ![Comparación de precios por distritos de Lima](assets/precios_distritos_lima.png)
 
-Este análisis permite observar diferencias territoriales en los precios de comercialización y explorar posibles oportunidades de comparación competitiva.
-
 ### 6.3. Evolución mensual del precio del GLP
-
-Se analiza el comportamiento del precio promedio mensual para identificar tendencias y variaciones durante el periodo estudiado.
 
 ![Evolución mensual del precio del GLP](assets/evolucion_mensual_glp.png)
 
 ### 6.4. Evolución semanal y acontecimientos del mercado
 
-Se estudia la evolución semanal del precio promedio, incorporando referencias temporales a acontecimientos que pudieron influir en el contexto del mercado energético.
+![Evolución semanal del precio del GLP](assets/evolucion_semanal_shocks.png)
 
-![Evolución semanal y acontecimientos del mercado](assets/evolucion_semanal_shocks.png)
+
 
 **Contexto de mercado considerado:**
 
