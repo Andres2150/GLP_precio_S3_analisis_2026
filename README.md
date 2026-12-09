@@ -1,262 +1,192 @@
-# 📊 Cloud Data Analytics | Análisis de precios del GLP de 10 kg en Perú (2026)
+# Cloud Data Analytics | Análisis de precios del GLP de 10 kg en Perú (2026)
 
-**Sector:** Hidrocarburos – Energía – GLP  
-**Periodo de análisis:** Enero – octubre de 2026  
-**Especialidad:** Cloud Data Analytics | Business Analytics | Energy Market Intelligence  
-**Tecnologías:** AWS | Amazon S3 | Python | Pandas | NumPy | Matplotlib | Seaborn | Google Colab
+## 1. Descripción del proyecto
 
----
+Este proyecto desarrolla un análisis exploratorio y estadístico de los precios de venta del balón de Gas Licuado de Petróleo (GLP) de 10 kg en el Perú durante 2026.
 
-## 1. Introducción
+El objetivo es identificar diferencias de precios entre departamentos y distritos, analizar su evolución temporal y explorar posibles variaciones asociadas a acontecimientos nacionales e internacionales que afectan al mercado energético.
 
-El presente proyecto desarrolla un análisis de datos del mercado minorista de GLP envasado en cilindros de 10 kg en Perú durante 2026.
+El análisis utiliza Python y servicios de Amazon Web Services (AWS) para trabajar con información almacenada en la nube, procesar grandes volúmenes de registros y generar visualizaciones orientadas a la toma de decisiones.
 
-El estudio utiliza registros de precios de venta de establecimientos comerciales, con el propósito de identificar patrones geográficos, variaciones temporales y posibles alteraciones del comportamiento del mercado energético.
+## 2. Objetivos
 
-Se consideran dos acontecimientos extraordinarios de especial interés:
+- Analizar el comportamiento de los precios del GLP de 10 kg a nivel nacional.
+- Identificar los departamentos con mayores y menores precios promedio.
+- Comparar los precios de venta entre distritos de Lima.
+- Evaluar la evolución mensual y semanal de los precios.
+- Aplicar herramientas estadísticas para identificar patrones y relaciones entre variables.
+- Explorar la relación temporal entre acontecimientos del mercado energético y las variaciones de precios.
 
-- **28 de febrero de 2026:** escalada del conflicto geopolítico en Medio Oriente.
-- **1 de marzo de 2026:** deflagración en el sistema de transporte de gas natural de Camisea, que afectó el transporte de líquidos de gas natural hacia la planta de fraccionamiento de Pisco.
+## 3. Fuente de datos y alcance
 
-Estos acontecimientos permiten examinar posibles mecanismos de transmisión de shocks internacionales y restricciones nacionales de abastecimiento hacia los precios minoristas.
+La información utilizada corresponde al registro de precios del GLP publicado para el análisis.
 
-## 2. Objetivos del proyecto
-
-### Objetivo general
-
-Analizar el comportamiento de los precios minoristas del GLP envasado de 10 kg en Perú durante 2026, utilizando herramientas de procesamiento de datos, análisis estadístico y computación en la nube.
-
-### Objetivos específicos
-
-- Procesar y consolidar registros históricos de precios.
-- Utilizar Amazon S3 como infraestructura de almacenamiento de datos.
-- Identificar diferencias de precios entre departamentos y distritos.
-- Analizar la evolución mensual y semanal de los precios.
-- Calcular indicadores estadísticos de media, mediana, desviación estándar y variación porcentual.
-- Evaluar la dispersión y sincronización de los cambios de precios entre establecimientos.
-- Examinar posibles efectos de los acontecimientos geopolíticos y energéticos.
-- Generar información para inteligencia comercial y toma de decisiones.
-
-## 3. Fuente y procesamiento de datos
-
-**Fuente de información:** registros de precios de venta del GLP publicados en el sistema de información de precios de combustibles.
-
-**Archivo de origen:** `GLP-Registro-precios-PIC-PE-V-2026 (3).xlsx`
-
-El archivo se almacena en Amazon S3 y se recupera mediante Python utilizando la biblioteca Boto3.
-
-### Características del conjunto de datos
+**Características del conjunto de datos:**
 
 | Característica | Descripción |
 |---|---|
+| Año analizado | 2026 |
 | Producto | GLP en cilindros de 10 kg |
-| Cobertura | Perú |
-| Periodo | Enero – octubre de 2026 |
-| Registros identificados | 379,873 |
-| Variables | 14 columnas |
-| Formato original | Excel (.xlsx) |
-| Almacenamiento | Amazon S3 |
+| Registros procesados | 379,873 |
+| Periodo | 01/01/2026 – 22/10/2026 |
+| Variables originales | 14 columnas |
+| Cobertura geográfica | Departamentos del Perú y Provincia Constitucional del Callao |
+| Formato de origen | Excel (.xlsx) |
 
-Entre las principales variables se encuentran:
+**Archivo de origen:**
 
-- Departamento, provincia y distrito.
-- Fecha de registro.
-- Razón social y RUC.
-- Marca comercial.
-- Producto.
-- Precio de venta en soles.
+`GLP-Registro-precios-PIC-PE-V-2026 (3).xlsx`
 
-**Criterio de depuración:** se consideran registros correspondientes al producto GLP en cilindros de 10 kg y se aplica el filtro de precios superior a S/ 30, según el procesamiento del notebook.
+**Preparación de datos:**
 
-## 4. Análisis exploratorio y visualización de datos
+Se realizó un proceso de revisión y filtrado de los registros, considerando precios de venta superiores a S/ 30 para el análisis principal, con el propósito de reducir valores que podrían distorsionar las estadísticas descriptivas.
 
-Esta sección presenta las principales visualizaciones obtenidas mediante Python, Pandas, Matplotlib y Seaborn.
-
-### 4.1. Precio promedio por departamento
-
-Compara los precios promedio del GLP en cilindros de 10 kg entre los departamentos del Perú.
-
-![Precio promedio por departamento](assets/precio_promedio_departamentos.png)
-
-**Objetivo analítico:** identificar diferencias geográficas y posibles brechas de precios entre mercados regionales.
-
-### 4.2. Comparación de precios por distritos de Lima Metropolitana
-
-Identifica los diez distritos con los precios promedio más elevados y los diez con los precios más económicos.
-
-![Comparación de precios por distritos](assets/precios_distritos_lima.png)
-
-**Objetivo analítico:** identificar diferencias comerciales dentro del mercado de Lima Metropolitana.
-
-### 4.3. Evolución mensual del precio promedio nacional
-
-Visualiza el comportamiento mensual del precio promedio del GLP de 10 kg durante 2026.
-
-![Evolución mensual del precio del GLP](assets/evolucion_mensual_glp.png)
-
-**Objetivo analítico:** reconocer tendencias, fluctuaciones y cambios en el comportamiento del mercado energético.
-
-### 4.4. Evolución semanal y acontecimientos extraordinarios
-
-Presenta la evolución del precio promedio semanal del GLP de 10 kg, incorporando una referencia temporal al inicio del conflicto geopolítico del 28 de febrero de 2026.
-
-![Evolución semanal y shocks energéticos](assets/evolucion_semanal_shocks.png)
-
-**Objetivo analítico:** examinar el comportamiento de los precios antes y después de los acontecimientos extraordinarios.
-
-## 5. Análisis estadístico
-
-Se desarrollan indicadores estadísticos para comprender la evolución y dispersión de los precios.
-
-### Indicadores semanales
-
-| Indicador | Descripción |
-|---|---|
-| Precio promedio | Media semanal de los precios registrados |
-| Precio mediano | Valor central de los registros |
-| Registros | Cantidad de observaciones semanales |
-| Desviación estándar | Dispersión de los precios |
-| Variación porcentual | Cambio relativo respecto a la semana anterior |
-
-### Análisis de correlaciones
-
-Se aplican dos métodos:
-
-- **Pearson:** identifica relaciones lineales entre variables numéricas.
-- **Spearman:** evalúa relaciones monotónicas mediante rangos.
-
-También se construye un panel de precios por establecimiento, distrito y marca para estudiar la correlación entre sus variaciones porcentuales semanales.
-
-### Análisis de variaciones comerciales
-
-Se calcula el porcentaje de establecimientos cuyos precios aumentaron en cada semana, con el propósito de evaluar si los movimientos del mercado fueron generalizados o heterogéneos.
-
-## 6. Principales resultados
-
-### Evolución de precios durante el periodo de acontecimientos extraordinarios
-
-| Indicador | Resultado |
-|---|---:|
-| Precio promedio semanal (23/02/2026) | S/ 48.02 |
-| Precio promedio semanal (09/03/2026) | S/ 53.83 |
-| Incremento absoluto | S/ 5.81 |
-| Variación porcentual | +12.10% |
-
-El incremento se observa entre dos semanas de referencia y coincide temporalmente con acontecimientos extraordinarios en los mercados energéticos internacionales y nacionales.
-
-### Interpretación económica
-
-Los resultados permiten plantear dos posibles mecanismos:
-
-1. **Shock internacional:** la escalada geopolítica pudo incrementar la incertidumbre sobre los mercados internacionales de hidrocarburos.
-2. **Shock nacional:** las restricciones vinculadas al sistema de transporte de Camisea pudieron generar presiones sobre la disponibilidad de líquidos de gas natural y el abastecimiento de GLP.
-
-Es importante señalar que la coincidencia temporal no demuestra causalidad. Para identificar los efectos individuales se requiere incorporar variables adicionales y desarrollar modelos econométricos.
-
-## 7. Metodología y flujo de procesamiento
-
-El proyecto comprende las siguientes etapas:
-
-| Etapa | Proceso | Herramientas |
-|---|---|---|
-| 1 | Data Acquisition | Excel |
-| 2 | Cloud Storage | Amazon S3 |
-| 3 | Data Extraction | Boto3 |
-| 4 | Data Cleaning | Pandas |
-| 5 | Data Transformation | Pandas / NumPy |
-| 6 | Exploratory Data Analysis | Python |
-| 7 | Statistical Analysis | Pandas / NumPy |
-| 8 | Data Visualization | Matplotlib / Seaborn |
-| 9 | Business Interpretation | Energy Analytics |
-
-### Arquitectura lógica
-
-```text
-             DATA SOURCE
-             Excel / XLSX
-                  |
-                  v
-             AMAZON S3
-           Cloud Storage
-                  |
-                  v
-          AWS CLOUDSHELL
-       Gestión de recursos
-                  |
-                  v
-          PYTHON / BOTO3
-          Extracción de datos
-                  |
-                  v
-          PANDAS / NUMPY
-        Limpieza y transformación
-                  |
-                  v
-        EXPLORATORY DATA ANALYSIS
-                  |
-          +-------+-------+
-          |               |
-          v               v
-    STATISTICAL       TIME SERIES
-     ANALYSIS          ANALYSIS
-          |               |
-          +-------+-------+
-                  |
-                  v
-          DATA VISUALIZATION
-          Matplotlib / Seaborn
-                  |
-                  v
-         ENERGY MARKET INTELLIGENCE
-          Indicadores y hallazgos
-```
-
-**Nota:** representa el flujo lógico de trabajo del proyecto. Google Colab se utiliza como entorno de ejecución y análisis complementario. No se afirma que el procesamiento esté completamente automatizado mediante AWS.
-
-## 8. Tecnologías utilizadas
+## 4. Tecnologías y herramientas
 
 | Tecnología | Aplicación |
 |---|---|
-| Amazon Web Services | Infraestructura cloud |
-| Amazon S3 | Almacenamiento de archivos |
-| AWS CloudShell | Administración de recursos AWS |
-| Python | Procesamiento y análisis |
-| Boto3 | Conexión con servicios AWS |
-| Pandas | Manipulación y transformación |
-| NumPy | Cálculos numéricos |
-| Matplotlib | Visualización estadística |
-| Seaborn | Gráficos analíticos |
+| Python | Lenguaje principal |
+| Pandas | Manipulación y transformación de datos |
+| NumPy | Operaciones numéricas |
+| Matplotlib | Visualización de datos |
+| Seaborn | Análisis gráfico y estadístico |
+| Boto3 | Conexión e interacción con AWS |
+| Amazon S3 | Almacenamiento de archivos en la nube |
+| AWS CloudShell | Entorno de trabajo en AWS |
 | Google Colab | Desarrollo y ejecución del notebook |
-| Microsoft Excel | Fuente de datos |
 
-## 9. Líneas de investigación futuras
+## 5. Arquitectura de trabajo
 
-- Interrupted Time Series: evaluar cambios de nivel y tendencia asociados a acontecimientos extraordinarios.
-- Regression Analysis: estudiar la relación entre variables internacionales y precios minoristas.
-- Price Transmission: analizar la transmisión de precios internacionales hacia el mercado peruano.
-- Forecasting: desarrollar modelos predictivos de precios del GLP.
-- Cloud Data Engineering: automatizar la ingesta y transformación de datos.
-- Energy Market Intelligence: implementar alertas tempranas ante variaciones significativas.
+El proyecto sigue un flujo de procesamiento de datos orientado al análisis en la nube:
 
-## 10. Aplicación empresarial
+```text
+        FUENTE DE DATOS
+               |
+               v
+       ARCHIVO EXCEL (.xlsx)
+               |
+               v
+          AMAZON S3
+               |
+               v
+       AWS CLOUDSHELL
+               |
+               v
+       PYTHON + BOTO3
+               |
+               v
+       GOOGLE COLAB
+               |
+               v
+      PANDAS + NUMPY
+               |
+               v
+       LIMPIEZA Y TRANSFORMACIÓN
+               |
+               v
+       ANÁLISIS EXPLORATORIO
+               |
+               v
+       ANÁLISIS ESTADÍSTICO
+               |
+               v
+       VISUALIZACIONES
+               |
+               v
+       RESULTADOS E INSIGHTS
+```
 
-El proyecto tiene aplicaciones potenciales en:
+*Nota: esta arquitectura representa el flujo de trabajo del proyecto. No implica que exista una automatización programada de extremo a extremo.*
 
-- **Inteligencia comercial:** monitoreo de precios y competencia.
-- **Gestión de abastecimiento:** identificación de alteraciones en los mercados regionales.
-- **Gestión de riesgos:** evaluación de escenarios de volatilidad energética.
-- **Pricing Analytics:** análisis de diferencias y dispersión de precios.
-- **Business Intelligence:** generación de indicadores para decisiones comerciales.
-- **Análisis predictivo:** anticipación de posibles cambios en el mercado energético.
+## 6. Análisis y visualizaciones
 
-## 11. Estructura del repositorio
+### 6.1. Precio promedio del GLP por departamento
+
+Se comparan los precios promedio, mínimos y máximos registrados en los departamentos del Perú y el Callao.
+
+![Precio promedio del GLP por departamento](assets/precio_promedio_departamentos.png)
+
+**Hallazgo destacado:** Loreto registra el mayor precio promedio, con S/ 72.34, mientras que Huánuco presenta el menor promedio, con S/ 46.00.
+
+### 6.2. Comparación de precios en distritos de Lima
+
+Se identifican los diez distritos con mayores y menores precios promedio del GLP de 10 kg en Lima.
+
+![Comparación de precios por distritos de Lima](assets/precios_distritos_lima.png)
+
+Este análisis permite observar diferencias territoriales en los precios de comercialización y explorar posibles oportunidades de comparación competitiva.
+
+### 6.3. Evolución mensual del precio del GLP
+
+Se analiza el comportamiento del precio promedio mensual para identificar tendencias y variaciones durante el periodo estudiado.
+
+![Evolución mensual del precio del GLP](assets/evolucion_mensual_glp.png)
+
+### 6.4. Evolución semanal y acontecimientos del mercado
+
+Se estudia la evolución semanal del precio promedio, incorporando referencias temporales a acontecimientos que pudieron influir en el contexto del mercado energético.
+
+![Evolución semanal y acontecimientos del mercado](assets/evolucion_semanal_shocks.png)
+
+**Contexto de mercado considerado:**
+
+- **28 de febrero de 2026:** escalada del conflicto bélico en Medio Oriente, generando incertidumbre en los mercados internacionales de hidrocarburos.
+- **1 de marzo de 2026:** deflagración en el sistema de transporte de gas natural de Camisea, con afectación al transporte de líquidos de gas natural hacia la planta de fraccionamiento de Pisco.
+
+En el análisis semanal se identificó un incremento del precio promedio de S/ 48.02 a S/ 53.83 entre el 23 de febrero y el 9 de marzo de 2026, equivalente a una variación de aproximadamente 12.10%.
+
+**Consideración metodológica:** la coincidencia temporal entre estos acontecimientos y las variaciones de precios no demuestra por sí sola una relación causal. Se requiere incorporar variables adicionales para evaluar su impacto.
+
+## 7. Análisis estadístico
+
+El proyecto contempla herramientas de estadística descriptiva y análisis de relaciones entre variables.
+
+Entre las métricas consideradas:
+
+- Media aritmética.
+- Mediana.
+- Precio mínimo y máximo.
+- Desviación estándar.
+- Número de registros.
+- Variación porcentual.
+- Correlación de Pearson.
+- Correlación de Spearman.
+
+Estas herramientas permiten estudiar la distribución de precios, su dispersión y las posibles relaciones entre variables del conjunto de datos.
+
+## 8. Aplicaciones de negocio
+
+Los resultados pueden servir como punto de partida para desarrollar soluciones de inteligencia comercial y análisis del mercado energético.
+
+**Posibles aplicaciones:**
+
+- Monitoreo de precios de GLP por ubicación geográfica.
+- Identificación de diferencias competitivas entre zonas.
+- Seguimiento de variaciones de precios.
+- Generación de indicadores para la toma de decisiones comerciales.
+- Desarrollo de sistemas de alertas ante variaciones relevantes.
+- Incorporación de variables externas para el análisis del mercado energético.
+
+## 9. Oportunidades de evolución del proyecto
+
+El análisis puede evolucionar hacia una solución de procesamiento y monitoreo periódico de información energética.
+
+**Líneas de desarrollo futuras:**
+
+1. Automatización de la descarga y procesamiento de archivos.
+2. Implementación de pipelines de datos con AWS.
+3. Incorporación de almacenamiento histórico y actualización periódica.
+4. Integración de indicadores internacionales de hidrocarburos, tipo de cambio y variables logísticas.
+5. Desarrollo de modelos de series temporales y pronóstico de precios.
+6. Construcción de dashboards interactivos en Power BI.
+7. Implementación de alertas automatizadas para detectar variaciones significativas.
+
+## 10. Estructura del repositorio
 
 ```text
 GLP_precio_S3_analisis_2026/
 │
 ├── README.md
-│
-├── GLP_precio_s3_analisis (1).ipynb
 │
 ├── assets/
 │   ├── precio_promedio_departamentos.png
@@ -264,39 +194,39 @@ GLP_precio_S3_analisis_2026/
 │   ├── evolucion_mensual_glp.png
 │   └── evolucion_semanal_shocks.png
 │
-└── requirements.txt
+└── [Notebook de análisis en Google Colab]
 ```
 
-## 12. Ejecución del proyecto
+## 11. Ejecución del proyecto
 
-1. Acceder al notebook de Google Colab.
-2. Configurar las credenciales AWS mediante Google Colab Secrets.
-3. Conectarse al bucket de Amazon S3.
-4. Descargar el archivo histórico de precios.
-5. Ejecutar las etapas de limpieza y transformación.
-6. Ejecutar los análisis estadísticos y gráficos.
-7. Exportar las visualizaciones en formato PNG.
-8. Incorporar las imágenes en la carpeta `assets/` del repositorio.
+Para reproducir el análisis:
 
-### Notebook de análisis
+1. Acceder al notebook desarrollado en Google Colab.
+2. Instalar e importar las librerías necesarias.
+3. Configurar las credenciales y el acceso al almacenamiento de AWS S3.
+4. Leer el archivo de origen.
+5. Ejecutar los procesos de limpieza y transformación.
+6. Desarrollar el análisis exploratorio y estadístico.
+7. Generar las visualizaciones y exportarlas a la carpeta `assets`.
 
-[GLP_precio_s3_analisis (1).ipynb](GLP_precio_s3_analisis%20%281%29.ipynb)
+**Instalación de dependencias principales:**
 
-## 13. Perfil técnico del proyecto
+```python
+!pip install -q boto3 pandas numpy matplotlib seaborn
+```
 
-**Cloud Computing:** Amazon Web Services  
-**Cloud Storage:** Amazon S3  
-**Cloud Environment:** AWS CloudShell  
-**Programming:** Python  
-**Data Engineering:** Boto3 | Data Processing  
-**Data Analytics:** Pandas | NumPy  
-**Visualization:** Matplotlib | Seaborn  
-**Statistical Analysis:** Descriptive Statistics | Correlation Analysis  
-**Time Series:** Weekly and Monthly Analysis  
-**Business Domain:** Energy | Hydrocarbons | GLP Market Intelligence
+## 12. Perfil técnico y enfoque profesional
 
----
+Proyecto desarrollado como ejercicio aplicado de Cloud Data Analytics, integrando procesamiento de datos, análisis estadístico y servicios de computación en la nube.
 
-**Proyecto de Cloud Data Analytics aplicado al mercado energético peruano.**
+**Áreas de aplicación:**
 
-*Data Analytics | Business Intelligence | Energy Market Intelligence.*
+- Data Analytics.
+- Business Intelligence.
+- Cloud Data Analytics.
+- Exploratory Data Analysis (EDA).
+- Energy Market Analytics.
+- Statistical Analysis.
+- Python Data Processing.
+
+
