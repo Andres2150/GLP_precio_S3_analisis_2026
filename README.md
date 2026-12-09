@@ -176,15 +176,18 @@ GLP_precio_S3_analisis_2026/
 │
 ├── README.md
 │
-├── assets/
-│   ├── precio_promedio_departamentos.png
-│   ├── precios_distritos_lima.png
-│   ├── evolucion_mensual_glp.png
-│   └── evolucion_semanal_shocks.png
+├── GLP_Analisis_Precios_2026.ipynb
+│
+├── requirements.txt
+│
+└── assets/
+    ├── precio_promedio_departamentos.png
+    ├── precios_distritos_lima.png
+    ├── evolucion_mensual_glp.png
+    └── evolucion_semanal_shocks.png
 │
 └── [Notebook de análisis en Google Colab]
 ```
-
 ## 11. Ejecución del proyecto
 
 Para reproducir el análisis:
